@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TariRig · what your machine can mine on Tari</title>
+<meta name="description" content="Tari (XTM) mining estimate from live network data: XTM per day, solo block odds, power cost.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F3F0EA;--panel:#ECE9E2;--ink:#1F1E1D;--sub:#5C574F;--line:#D8D4CC;--accent:#B5562F;--edge:#8A847A}
+@media (prefers-color-scheme:dark){:root{--bg:#1F1E1D;--panel:#2A2826;--ink:#ECE9E2;--sub:#A9A59C;--line:#3A3733;--accent:#D98A6C;--edge:#7C776E}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Be Vietnam Pro','Segoe UI',sans-serif}
+main{max-width:960px;margin:0 auto;padding:32px 16px 64px}
+header{display:flex;justify-content:space-between;gap:16px;align-items:baseline;flex-wrap:wrap}
+h1{font-size:31px;margin:0;font-weight:600}h2{font-size:20px;margin:48px 0 12px;font-weight:600}
+p{margin:8px 0;max-width:68ch}.sub{color:var(--sub);font-size:14px}
+a{color:inherit;text-decoration-color:var(--accent);text-underline-offset:3px}
+.grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;margin-top:32px}
+@media (max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+label{display:block;font-size:14px;color:var(--sub);margin:16px 0 4px}
+input,select{width:100%;min-height:48px;padding:8px 12px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--edge);border-radius:6px}
+.row{display:flex;gap:8px}.row select{width:104px;flex:none}
+#lang{width:auto;min-height:40px}
+output.big{display:block;font:600 39px/1.2 'JetBrains Mono',monospace;overflow-wrap:anywhere}
+dl{margin:24px 0 0}dl>div{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-top:1px solid var(--line)}
+dt{color:var(--sub)}dd{margin:0;font-family:'JetBrains Mono',monospace;text-align:right}
+button{min-height:48px;padding:0 16px;font:600 16px 'Be Vietnam Pro',sans-serif;background:var(--accent);color:var(--bg);border:0;border-radius:6px;cursor:pointer;margin-top:24px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+svg{width:100%;height:160px;display:block;background:var(--panel);border-radius:10px}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>TariRig</h1>
+  <select id="lang" aria-label="Language"><option value="en">English</option><option value="zh">中文</option><option value="vi">Tiếng Việt</option></select>
+</header>
+<p data-t="lead"></p>
+<p class="sub" id="status" role="status"></p>
+
+<div class="grid">
+<form onsubmit="return false">
+  <label for="algo" data-t="algo"></label><select id="algo"></select>
+  <label for="rate" data-t="rate"></label>
+  <div class="row"><input id="rate" type="number" min="0" step="any" inputmode="decimal" value="10"><select id="prefix" aria-label="Unit"></select></div>
+  <label for="watts" data-t="watts"></label><input id="watts" type="number" min="0" step="any" value="150">
+  <label for="kwh" data-t="kwh"></label><input id="kwh" type="number" min="0" step="any" value="0.10">
+  <label for="price" data-t="price"></label><input id="price" type="number" min="0" step="any">
+</form>
+<section aria-live="polite">
+  <p class="sub" data-t="perDay"></p>
+  <output class="big" id="xtm">–</output>
+  <dl>
+    <div><dt data-t="revenue"></dt><dd id="rev">–</dd></div>
+    <div><dt data-t="power"></dt><dd id="pow">–</dd></div>
+    <div><dt data-t="net"></dt><dd id="net">–</dd></div>
+    <div><dt data-t="share"></dt><dd id="share">–</dd></div>
+    <div><dt data-t="solo"></dt><dd id="solo">–</dd></div>
+    <div><dt data-t="chance"></dt><dd id="chance">–</dd></div>
+  </dl>
+  <button id="copy" type="button" data-t="copy"></button>
+</section>
+</div>
+
+<h2 data-t="history"></h2>
+<svg id="chart" viewBox="0 0 600 160" preserveAspectRatio="none" role="img"></svg>
+<p class="sub" id="range"></p>
+
+<h2 data-t="start"></h2>
+<p data-t="startText"></p>
+<p><a href="https://tari.com/" rel="noopener" data-t="startLink"></a></p>
+
+<footer class="sub">
+<p data-t="method"></p>
+<p><span data-t="sources"></span> <a href="https://textexplore.tari.com/">textexplore.tari.com</a>, <a href="https://www.coingecko.com/en/coins/minotari">CoinGecko</a>. <a href="https://github.com/nguyenhuuthang1206-byte/taririg">GitHub</a> (MIT)</p>
+</footer>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
