@@ -29,11 +29,11 @@ export function readNetwork(d) {
 }
 
 // Expected values. `hashrate` and `network` share one unit; `network` already includes existing miners.
-export function estimate({ hashrate, network, blocksPerDay, reward, price = 0, watts = 0, kwhPrice = 0 }) {
+export function estimate({ hashrate, network, blocksPerDay, reward, price = 0, watts = 0, kwhPrice = 0, fee = 0 }) {
   if (!(hashrate > 0) || !(network > 0)) return null;
   const share = Math.min(hashrate / (network + hashrate), 1); // your rig also raises the network total
   const blocks = share * blocksPerDay;
-  const xtm = blocks * reward;
+  const xtm = blocks * reward * (1 - Math.min(Math.max(fee, 0), 100) / 100); // pool fee in percent
   const revenue = xtm * price;
   const power = (watts / 1000) * 24 * kwhPrice;
   return {

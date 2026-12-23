@@ -1,0 +1,10 @@
+name = "taririg-board"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+preview_urls = false
+
+[[d1_databases]]
+binding = "DB"
+database_name = "taririg-board"
+database_id = "c7e7cc95-f505-46a4-b5e4-be120727e009"
